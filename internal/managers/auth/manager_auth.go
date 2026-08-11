@@ -8,14 +8,14 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"api-tests-template/internal/client/http/auth"
-	"api-tests-template/internal/managers/auth/models"
+	authModels "api-tests-template/internal/models/auth"
 )
 
-func Login(t *testing.T, username, password string) models.LoginOkResponse {
+func Login(t *testing.T, username, password string) authModels.LoginOkResponse {
 	require.NotEmpty(t, username, "Отсутствует логин пользователя")
 	require.NotEmpty(t, password, "Отсутствует пароль пользователя")
 
-	request := models.LoginRequest{
+	request := authModels.LoginRequest{
 		Email:    username,
 		Password: password,
 	}
@@ -25,7 +25,7 @@ func Login(t *testing.T, username, password string) models.LoginOkResponse {
 	respArray, errResponse := io.ReadAll(loginRawResponse.Body)
 	require.NoError(t, errResponse)
 
-	loginResponse := models.LoginOkResponse{}
+	loginResponse := authModels.LoginOkResponse{}
 	err := json.Unmarshal(respArray, &loginResponse)
 	require.NoError(t, err)
 

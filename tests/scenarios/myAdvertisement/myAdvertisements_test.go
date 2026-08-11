@@ -10,15 +10,16 @@ import (
 	"github.com/tidwall/gjson"
 
 	"api-tests-template/internal/managers/auth"
-	"api-tests-template/internal/managers/auth/models"
 	"api-tests-template/internal/managers/myAdvertisements"
 
+	adsHelper "api-tests-template/internal/helpers/ads-helper"
+	authModels "api-tests-template/internal/models/auth"
 	base "api-tests-template/tests"
 )
 
 type TestSuite struct {
 	suite.Suite
-	loginData models.LoginOkResponse
+	loginData authModels.LoginOkResponse
 }
 
 func TestSuiteRun(t *testing.T) {
@@ -38,6 +39,9 @@ func (s *TestSuite) TearDownTest() {
 
 // Positive: Проверяем получение собственных объявлений в профиле
 func (s *TestSuite) TestGetMyAdvertisementsPositive() {
+	// создаем объявления для теста
+	adsHelper.PrepareAdsForTest(s.T(), s.loginData.Token, 2)
+
 	var advertisementsBody string
 	s.Run("Получаем список собственных объявлений", func() {
 		advertisementsBody = myAdvertisements.GetMyAdvertisements(s.T(), s.loginData.Token, http.StatusOK)
